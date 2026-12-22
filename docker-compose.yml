@@ -1,0 +1,12 @@
+services:
+  coldpilot:
+    build: .
+    container_name: coldpilot-studio
+    ports:
+      - "8765:8765"
+    env_file:
+      - .env.example
+    volumes:
+      - ./data:/app/data
+    environment:
+      - COLDPILOT_DB_PATH=/app/data/coldpilot.db

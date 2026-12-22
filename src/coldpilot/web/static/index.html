@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ColdPilot Studio — Local-First AI Cold Email Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">CP</div>
+        <div>
+          <div class="brand-name">ColdPilot</div>
+          <div class="brand-sub">Local-First Studio v1.0</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-tab="composer">Composer &amp; A/B Lab</button>
+        <button class="nav-item" data-tab="auditor">Spam &amp; Quality Auditor</button>
+        <button class="nav-item" data-tab="leads">Leads &amp; Suppression</button>
+        <button class="nav-item" data-tab="replies">Reply Classifier</button>
+        <button class="nav-item" data-tab="dns">DNS Deliverability</button>
+        <button class="nav-item" data-tab="analytics">Dashboard &amp; Drafts</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="btn-load-demo" class="btn secondary full">Load Demo Campaign</button>
+        <button id="btn-theme" class="btn ghost full">Toggle Light / Dark</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Composer &amp; A/B Lab</h1>
+          <p class="muted">Zero required API keys &bull; Dry-run safe by default &bull; Offline deterministic + Ollama / OpenAI / Gemini</p>
+        </div>
+        <div class="status-pill"><span class="dot"></span> Local SQLite Ready</div>
+      </header>
+
+      <!-- COMPOSER TAB -->
+      <section id="tab-composer" class="tab active">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Personalization Brief</h2>
+            <div class="form-grid">
+              <label>Playbook
+                <select id="gen-playbook">
+                  <option value="internship_outreach">Engineering / AI-ML Internship</option>
+                  <option value="research_collab">Research Collaboration / Lab</option>
+                  <option value="b2b_value">B2B Value-First Outreach</option>
+                  <option value="oss_partnership">Open-Source Maintainer Collab</option>
+                  <option value="recruiter_intro">Recruiter Intro Note</option>
+                </select>
+              </label>
+              <label>Tone
+                <select id="gen-tone">
+                  <option value="concise">Concise</option>
+                  <option value="technical" selected>Technical</option>
+                  <option value="warm">Warm</option>
+                  <option value="executive">Executive</option>
+                </select>
+              </label>
+              <label>Recipient Name <input id="gen-name" value="Maya Patel" /></label>
+              <label>Recipient Email <input id="gen-email" value="maya.patel@example-corp.io" /></label>
+              <label>Company / Lab <input id="gen-company" value="Synopsys" /></label>
+              <label>Target Role <input id="gen-role" value="Software Engineering" /></label>
+              <label>Focus Topic <input id="gen-topic" value="EDA reliability" /></label>
+              <label>Provider
+                <select id="gen-provider">
+                  <option value="offline">Offline Engine (Zero Keys)</option>
+                  <option value="ollama">Local Ollama</option>
+                  <option value="openai">OpenAI-Compatible API</option>
+                  <option value="gemini">Google Gemini API</option>
+                </select>
+              </label>
+              <label class="span-2">Specific Personalization Hook
+                <input id="gen-hook" value="your verification pipeline engineering blog post" />
+              </label>
+              <label class="span-2">Proof Point (optional)
+                <input id="gen-proof" value="Built CISHA-SAGIN with 20 passing tests, CI, and reproducible benchmarks." />
+              </label>
+              <label>Your Name <input id="gen-sender" value="B N Harikrishna" /></label>
+              <label>Your Link <input id="gen-link" value="https://github.com/bnharikrishna90-2006" /></label>
+            </div>
+            <div class="actions">
+              <button id="btn-generate" class="btn primary">Generate 3-Step Sequence</button>
+              <button id="btn-generate-save" class="btn secondary">Generate &amp; Save Drafts</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Ranked A/B Subject Lines</h2>
+            <div id="ab-subjects" class="stack muted">Generate a sequence to inspect ranked A/B subject variants.</div>
+            <h2 class="mt">Sequence Output</h2>
+            <div id="sequence-out" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDITOR TAB -->
+      <section id="tab-auditor" class="tab">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Inspect Any Cold Email</h2>
+            <label>Subject Line
+              <input id="aud-subject" value="RE: URGENT!! FREE DEAL!! 100% GUARANTEED REPLY" />
+            </label>
+            <label class="mt">Email Body
+              <textarea id="aud-body" rows="10">Dear friend, I hope this email finds you well. ACT NOW!! Click here http://a.example http://b.example http://c.example for an incredible deal on {{PRODUCT}}!!</textarea>
+            </label>
+            <div class="actions">
+              <button id="btn-audit" class="btn primary">Run 100-Point Audit</button>
+              <button id="btn-audit-good" class="btn secondary">Try High-Scoring Sample</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="score-head">
+              <div>
+                <div class="muted small">Deliverability &amp; Quality Score</div>
+                <div class="big-score"><span id="aud-score">--</span><small>/100</small></div>
+              </div>
+              <div id="aud-grade" class="grade-badge">-</div>
+            </div>
+            <div id="aud-bars" class="bars"></div>
+            <h3 class="mt">Actionable Fixes</h3>
+            <div id="aud-issues" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADS TAB -->
+      <section id="tab-leads" class="tab">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Import Contact CSV (No Scraping)</h2>
+            <textarea id="leads-csv" rows="7">email,first_name,last_name,company,role,topic,hook
+maya.patel@example-corp.io,Maya,Patel,ExampleCorp,ML Platform,quantization,your inference latency post
+info@example-corp.io,,,ExampleCorp,,general,
+bad-email,,Bad,Row,,,</textarea>
+            <div class="actions">
+              <button id="btn-import-leads" class="btn primary">Validate &amp; Import CSV</button>
+            </div>
+            <pre id="leads-import-out" class="console"></pre>
+          </div>
+          <div class="card">
+            <h2>Suppression List (Opt-Out Guard)</h2>
+            <div class="inline-row">
+              <input id="sup-email" placeholder="email@domain.com" />
+              <button id="btn-suppress" class="btn secondary">Suppress</button>
+            </div>
+            <div id="sup-list" class="stack mt"></div>
+          </div>
+        </div>
+        <div class="card mt">
+          <h2>Stored Leads</h2>
+          <div id="leads-table" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- REPLIES TAB -->
+      <section id="tab-replies" class="tab">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Classify Reply &amp; Auto-Suppress</h2>
+            <label>Sender Email <input id="rep-email" value="contact@example.com" /></label>
+            <label class="mt">Reply Text
+              <textarea id="rep-text" rows="6">Please unsubscribe me and remove me from any future follow-ups.</textarea>
+            </label>
+            <div class="actions">
+              <button id="btn-classify" class="btn primary">Classify Intent</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Classification Result</h2>
+            <pre id="rep-out" class="console">Click "Classify Intent" to analyze sentiment, opt-out triggers, and recommended next action.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- DNS TAB -->
+      <section id="tab-dns" class="tab">
+        <div class="card">
+          <h2>SPF / DMARC / DKIM Deliverability Check</h2>
+          <div class="inline-row">
+            <input id="dns-domain" value="example.com" placeholder="yourdomain.com" />
+            <input id="dns-selector" value="google" placeholder="DKIM selector" />
+            <button id="btn-dns" class="btn primary">Check Domain</button>
+            <button id="btn-dns-offline" class="btn secondary">Offline Checklist</button>
+          </div>
+          <pre id="dns-out" class="console mt">Inspect your sending domain's DNS authentication records before starting outreach.</pre>
+        </div>
+      </section>
+
+      <!-- ANALYTICS TAB -->
+      <section id="tab-analytics" class="tab">
+        <div class="kpis" id="kpi-grid"></div>
+        <div class="card mt">
+          <h2>Saved Drafts</h2>
+          <div id="drafts-table" class="table-wrap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coldpilot"
+version = "1.0.0"
+description = "Local-first AI cold email studio with 100-point spam & deliverability auditor, A/B subject lab, multi-step follow-up sequences, compliance guards, reply classifier, and zero-dependency web UI."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+  { name = "B N Harikrishna", email = "bnharikrishna90@gmail.com" },
+]
+keywords = [
+  "cold-email",
+  "email-marketing",
+  "outreach",
+  "deliverability",
+  "spam-checker",
+  "ai-email",
+  "ollama",
+  "job-search",
+  "sales-automation",
+  "sqlite",
+  "python",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Communications :: Email",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "matplotlib>=3.7"]
+
+[project.scripts]
+coldpilot = "coldpilot.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bnharikrishna90-2006/coldpilot"
+Repository = "https://github.com/bnharikrishna90-2006/coldpilot"
+Issues = "https://github.com/bnharikrishna90-2006/coldpilot/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+coldpilot = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q"

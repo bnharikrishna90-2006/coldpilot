@@ -1,0 +1,7 @@
+email,first_name,last_name,company,role,topic,hook
+maya.patel@example-corp.io,Maya,Patel,ExampleCorp,ML Platform,quantization,your inference latency blog post
+alex.kim@research-lab.org,Alex,Kim,OpenResearch Lab,Research Scientist,multi-agent RL,your workshop paper on fault recovery
+priya.nair@devtools.dev,Priya,Nair,DevTools Inc,Engineering Manager,CI reliability,the open-source flake detector release
+info@example-corp.io,,,ExampleCorp,,general,
+invalid-email,,NoDomain,BadRow,,,
+maya.patel@example-corp.io,Maya,Patel,ExampleCorp,Duplicate,quantization,duplicate row test
